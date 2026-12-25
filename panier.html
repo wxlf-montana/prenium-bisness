@@ -3,99 +3,290 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Panier | M.O.B.</title>
+<title>Mon panier | M.O.B.</title>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#080808;color:#f5f0e5;font-family:Arial,sans-serif}
-header{padding:25px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #29251c}
-.logo{font-size:27px;letter-spacing:7px;color:#c6a45b}
-nav a{color:white;text-decoration:none;margin-left:20px;font-size:12px}
-h1{text-align:center;margin:65px 0 15px;letter-spacing:5px}
-.subtitle{text-align:center;color:#aaa;margin-bottom:45px}
-#cart{max-width:850px;margin:auto;padding:0 20px 70px}
-.item{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:22px 0;border-bottom:1px solid #29251c}
-.item h2{font-size:17px;margin-bottom:8px}
-.item p{color:#aaa;font-size:14px}
-.price{color:#c6a45b;font-weight:bold}
-.remove{background:none;border:1px solid #9a4545;color:#e58b8b;padding:9px 13px;cursor:pointer}
-.total{display:flex;justify-content:space-between;padding:30px 0;font-size:21px}
-#total{color:#c6a45b}
-.empty{text-align:center;color:#aaa;padding:40px 0}
-.actions{display:flex;gap:15px;flex-wrap:wrap}
-.actions a,.clear{padding:14px 20px;text-decoration:none;background:#c6a45b;color:#080808;border:0;font-weight:bold;cursor:pointer}
-footer{text-align:center;padding:30px;color:#777;border-top:1px solid #29251c}
-@media(max-width:600px){header{flex-direction:column;gap:18px}nav a{margin:0 7px}.item{align-items:flex-start;flex-wrap:wrap}}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #080808;
+  color: #f5f0e5;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 25px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #29251c;
+}
+
+.logo {
+  font-size: 27px;
+  letter-spacing: 7px;
+  color: #c6a45b;
+}
+
+nav a {
+  color: #eee;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 12px;
+}
+
+h1 {
+  text-align: center;
+  margin: 60px 0 15px;
+  font-size: 38px;
+  letter-spacing: 5px;
+}
+
+.intro {
+  text-align: center;
+  color: #999;
+  margin-bottom: 45px;
+}
+
+.container {
+  max-width: 950px;
+  margin: auto;
+  padding: 0 20px 80px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 25px 10px;
+  border-bottom: 1px solid #29251c;
+}
+
+.cart-item h2 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.cart-item p {
+  color: #aaa;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.item-price {
+  color: #c6a45b !important;
+  font-weight: bold;
+}
+
+.remove {
+  background: transparent;
+  color: #c6a45b;
+  border: 1px solid #c6a45b;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+.remove:hover {
+  background: #c6a45b;
+  color: #080808;
+}
+
+.total {
+  text-align: right;
+  font-size: 23px;
+  margin-top: 35px;
+}
+
+.total span {
+  color: #c6a45b;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 35px;
+  flex-wrap: wrap;
+}
+
+.actions a,
+.actions button {
+  padding: 15px 22px;
+  text-decoration: none;
+  border: 1px solid #c6a45b;
+  background: #c6a45b;
+  color: #080808;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.actions a {
+  background: transparent;
+  color: #c6a45b;
+}
+
+.empty {
+  text-align: center;
+  padding: 55px 15px;
+  color: #aaa;
+  border: 1px solid #29251c;
+}
+
+.empty a {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 14px 22px;
+  background: #c6a45b;
+  color: #080808;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #777;
+  border-top: 1px solid #29251c;
+}
+
+@media(max-width:600px) {
+  header {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  nav a {
+    margin: 0 6px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .cart-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">M.O.B.</div>
-<nav>
-<a href="index.html">ACCUEIL</a>
-<a href="boutique.html">BOUTIQUE</a>
-<a href="vetements.html">VÊTEMENTS</a>
-<a href="bijoux.html">BIJOUX</a>
-<a href="panier.html">PANIER</a>
-</nav>
+  <div class="logo">M.O.B.</div>
+
+  <nav>
+    <a href="index.html">ACCUEIL</a>
+    <a href="boutique.html">BOUTIQUE</a>
+    <a href="vetements.html">VÊTEMENTS</a>
+    <a href="bijoux.html">BIJOUX</a>
+    <a href="panier.html">PANIER</a>
+  </nav>
 </header>
 
 <h1>MON PANIER</h1>
-<p class="subtitle">Votre sélection M.O.B.</p>
+<p class="intro">Retrouvez votre sélection M.O.B.</p>
 
-<main id="cart"></main>
+<main class="container">
+  <div id="cart-content"></div>
+</main>
 
 <footer>© 2026 M.O.B. — THE ART OF ELEGANCE</footer>
 
 <script>
-function displayCart(){
-const cart=JSON.parse(localStorage.getItem('mobCart')||'[]');
-const container=document.getElementById('cart');
+const CART_KEY = "mobCart";
 
-if(cart.length===0){
-container.innerHTML='<p class="empty">Votre panier est actuellement vide.</p><div class="actions"><a href="vetements.html">DÉCOUVRIR LA COLLECTION</a></div>';
-return;
+function getCart() {
+  try {
+    const cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+    return Array.isArray(cart) ? cart : [];
+  } catch {
+    return [];
+  }
 }
 
-let total=0;
-let html='';
-
-cart.forEach((item,index)=>{
-total+=item.price;
-html+=`
-<div class="item">
-<div>
-<h2>${item.name}</h2>
-<p>Taille : ${item.size}</p>
-</div>
-<p class="price">${item.price.toFixed(2)} €</p>
-<button class="remove" onclick="removeItem(${index})">SUPPRIMER</button>
-</div>`;
-});
-
-html+=`
-<div class="total">
-<strong>TOTAL</strong>
-<strong id="total">${total.toFixed(2)} €</strong>
-</div>
-<div class="actions">
-<a href="vetements.html">CONTINUER MES ACHATS</a>
-<button class="clear" onclick="clearCart()">VIDER LE PANIER</button>
-</div>`;
-
-container.innerHTML=html;
+function saveCart(cart) {
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
 }
 
-function removeItem(index){
-let cart=JSON.parse(localStorage.getItem('mobCart')||'[]');
-cart.splice(index,1);
-localStorage.setItem('mobCart',JSON.stringify(cart));
-displayCart();
+function displayCart() {
+  const cart = getCart();
+  const content = document.getElementById("cart-content");
+
+  if (cart.length === 0) {
+    content.innerHTML = `
+      <div class="empty">
+        <h2>Votre panier est vide.</h2>
+        <p>Découvrez notre collection et ajoutez vos articles préférés.</p>
+        <a href="vetements.html">DÉCOUVRIR LES VÊTEMENTS</a>
+      </div>
+    `;
+    return;
+  }
+
+  let total = 0;
+
+  const itemsHTML = cart.map((item, index) => {
+    const price = Number(item.price) || 0;
+    total += price;
+
+    return `
+      <article class="cart-item">
+        <div>
+          <h2>${escapeHTML(item.name || "Article M.O.B.")}</h2>
+          <p>Taille : ${escapeHTML(item.size || "Non précisée")}</p>
+          <p class="item-price">${price.toFixed(2).replace(".", ",")} €</p>
+        </div>
+
+        <button class="remove" onclick="removeItem(${index})">
+          SUPPRIMER
+        </button>
+      </article>
+    `;
+  }).join("");
+
+  content.innerHTML = `
+    ${itemsHTML}
+
+    <div class="total">
+      TOTAL : <span>${total.toFixed(2).replace(".", ",")} €</span>
+    </div>
+
+    <div class="actions">
+      <a href="vetements.html">CONTINUER MES ACHATS</a>
+      <button onclick="clearCart()">VIDER LE PANIER</button>
+    </div>
+  `;
 }
 
-function clearCart(){
-localStorage.removeItem('mobCart');
-displayCart();
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function removeItem(index) {
+  const cart = getCart();
+  cart.splice(index, 1);
+  saveCart(cart);
+  displayCart();
+}
+
+function clearCart() {
+  if (confirm("Veux-tu vraiment vider ton panier ?")) {
+    saveCart([]);
+    displayCart();
+  }
 }
 
 displayCart();
