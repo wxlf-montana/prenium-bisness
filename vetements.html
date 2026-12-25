@@ -1,33 +1,57 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vêtements | M.O.B.</title>
+<meta name="description" content="M.O.B. — Collection masculine premium.">
+<title>Collection Homme | M.O.B.</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{background:#080808;color:#f5f0e5;font-family:Arial,sans-serif}
-header{padding:25px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #29251c}
-.logo{font-size:27px;letter-spacing:7px;color:#c6a45b}
-nav a{color:#eee;text-decoration:none;margin-left:20px;font-size:12px}
-h1{text-align:center;margin:65px 0 15px;font-size:42px;letter-spacing:5px}
-.intro{text-align:center;color:#aaa;margin-bottom:50px}
-.products{padding:0 7% 80px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px}
-.product{background:#111;padding-bottom:22px;border:1px solid #29251c}
-.product img{width:100%;height:310px;object-fit:cover}
-.product h2{font-size:17px;margin:18px 15px 8px}
-.price{color:#c6a45b;margin:0 15px 15px}
-select{margin:0 15px 15px;padding:10px;background:#171717;color:white;border:1px solid #555;width:calc(100% - 30px)}
-button{margin:0 15px;width:calc(100% - 30px);padding:13px;background:#c6a45b;border:0;color:#080808;font-weight:bold;cursor:pointer}
-button:hover{background:#e2c47e}
-footer{text-align:center;padding:30px;color:#777;border-top:1px solid #29251c}
-#message{text-align:center;color:#c6a45b;margin-bottom:25px}
-@media(max-width:600px){header{flex-direction:column;gap:18px}nav a{margin:0 7px}h1{font-size:30px}}
+header{height:85px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #30291c}
+.logo{font-size:27px;letter-spacing:7px;color:#c6a45b;font-weight:bold}
+nav{display:flex;gap:25px}
+nav a{color:#eee;text-decoration:none;font-size:11px;letter-spacing:1px}
+nav a:hover{color:#c6a45b}
+.hero{min-height:440px;background:linear-gradient(90deg,rgba(0,0,0,.85),rgba(0,0,0,.25)),url('https://images.unsplash.com/photo-1617137968427-85924c800a22?w=1800') center/cover;display:flex;align-items:center;padding:60px 10%}
+.hero-content{max-width:550px}
+.eyebrow{color:#c6a45b;letter-spacing:5px;font-size:11px;margin-bottom:20px}
+.hero h1{font-size:clamp(38px,6vw,65px);letter-spacing:4px;margin-bottom:20px}
+.hero p{color:#ccc;line-height:1.8;margin-bottom:30px}
+.gold-button{display:inline-block;background:#c6a45b;color:#080808;text-decoration:none;padding:15px 25px;font-size:11px;font-weight:bold;letter-spacing:2px}
+.gold-button:hover{background:#e2c47e}
+.section-title{text-align:center;padding:75px 20px 45px}
+.section-title p{color:#c6a45b;font-size:11px;letter-spacing:4px;margin-bottom:15px}
+.section-title h2{font-size:30px;letter-spacing:4px}
+.products{padding:0 7% 90px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:25px}
+.product{background:#111;border:1px solid #30291c;padding-bottom:22px;transition:.3s}
+.product:hover{transform:translateY(-5px);border-color:#c6a45b}
+.product img{width:100%;height:330px;object-fit:cover;display:block}
+.product-info{padding:20px 18px 0}
+.category{font-size:10px;color:#c6a45b;letter-spacing:3px}
+.product h3{font-size:17px;margin:12px 0}
+.description{font-size:12px;color:#999;line-height:1.6;min-height:38px}
+.price{font-size:17px;color:#c6a45b;margin:15px 0}
+select{width:100%;padding:12px;background:#171717;color:white;border:1px solid #514632;margin-bottom:12px}
+.add-button{width:100%;padding:14px;background:#c6a45b;border:0;color:#080808;font-weight:bold;letter-spacing:1px;cursor:pointer}
+.add-button:hover{background:#e2c47e}
+#message{text-align:center;color:#c6a45b;min-height:30px;padding:10px}
+.cart-link{text-align:center;padding:0 20px 80px}
+footer{text-align:center;padding:35px;border-top:1px solid #30291c;color:#777;font-size:11px;letter-spacing:2px}
+@media(max-width:700px){
+header{height:auto;padding:22px;flex-direction:column;gap:20px}
+nav{justify-content:center;flex-wrap:wrap;gap:15px}
+.hero{min-height:380px}
+.products{padding-left:5%;padding-right:5%}
+}
 </style>
 </head>
 
 <body>
+
 <header>
 <div class="logo">M.O.B.</div>
 <nav>
@@ -39,72 +63,118 @@ footer{text-align:center;padding:30px;color:#777;border-top:1px solid #29251c}
 </nav>
 </header>
 
-<h1>COLLECTION HOMME</h1>
-<p class="intro">L'élégance dans chaque détail.</p>
-<p id="message"></p>
+<section class="hero">
+<div class="hero-content">
+<p class="eyebrow">M.O.B. — COLLECTION PRIVÉE</p>
+<h1>THE ART OF ELEGANCE.</h1>
+<p>Une sélection de pièces masculines pensées pour ceux qui privilégient le style, la qualité et l'élégance.</p>
+<a href="#collection" class="gold-button">DÉCOUVRIR LA COLLECTION</a>
+</div>
+</section>
+
+<section id="collection">
+<div class="section-title">
+<p>ÉDITION EXCLUSIVE</p>
+<h2>COLLECTION HOMME</h2>
+</div>
+
+<p id="message" aria-live="polite"></p>
 
 <main class="products">
 
 <article class="product">
-<img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800" alt="Costume homme">
-<h2>Costume Signature</h2>
+<img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800" alt="Costume masculin élégant">
+<div class="product-info">
+<p class="category">TAILORING</p>
+<h3>Costume Signature</h3>
+<p class="description">Une silhouette élégante pour les grandes occasions.</p>
 <p class="price">349,00 €</p>
 <select id="size1">
 <option value="">Choisir une taille</option>
 <option>S</option><option>M</option><option>L</option><option>XL</option>
 </select>
-<button onclick="addProduct('Costume Signature',349,'size1')">AJOUTER AU PANIER</button>
+<button class="add-button" onclick="addProduct('Costume Signature',349,'size1')">AJOUTER AU PANIER</button>
+</div>
 </article>
 
 <article class="product">
-<img src="https://images.unsplash.com/photo-1603252109303-2751441dd157?w=800" alt="Chemise homme">
-<h2>Chemise Élégance</h2>
+<img src="https://images.unsplash.com/photo-1603252109303-2751441dd157?w=800" alt="Chemise masculine">
+<div class="product-info">
+<p class="category">ESSENTIALS</p>
+<h3>Chemise Élégance</h3>
+<p class="description">Une pièce intemporelle aux lignes raffinées.</p>
 <p class="price">89,00 €</p>
 <select id="size2">
 <option value="">Choisir une taille</option>
 <option>S</option><option>M</option><option>L</option><option>XL</option>
 </select>
-<button onclick="addProduct('Chemise Élégance',89,'size2')">AJOUTER AU PANIER</button>
+<button class="add-button" onclick="addProduct('Chemise Élégance',89,'size2')">AJOUTER AU PANIER</button>
+</div>
 </article>
 
 <article class="product">
-<img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=800" alt="Pull homme">
-<h2>Pull Essential</h2>
+<img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=800" alt="Vêtement masculin premium">
+<div class="product-info">
+<p class="category">CASUAL LUXURY</p>
+<h3>Pull Essential</h3>
+<p class="description">Le confort rencontre le minimalisme.</p>
 <p class="price">119,00 €</p>
 <select id="size3">
 <option value="">Choisir une taille</option>
 <option>S</option><option>M</option><option>L</option><option>XL</option>
 </select>
-<button onclick="addProduct('Pull Essential',119,'size3')">AJOUTER AU PANIER</button>
+<button class="add-button" onclick="addProduct('Pull Essential',119,'size3')">AJOUTER AU PANIER</button>
+</div>
 </article>
 
 <article class="product">
-<img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800" alt="Veste homme">
-<h2>Veste Premium</h2>
+<img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800" alt="Tenue masculine élégante">
+<div class="product-info">
+<p class="category">OUTERWEAR</p>
+<h3>Veste Premium</h3>
+<p class="description">Une pièce forte pour un style affirmé.</p>
 <p class="price">229,00 €</p>
 <select id="size4">
 <option value="">Choisir une taille</option>
 <option>S</option><option>M</option><option>L</option><option>XL</option>
 </select>
-<button onclick="addProduct('Veste Premium',229,'size4')">AJOUTER AU PANIER</button>
+<button class="add-button" onclick="addProduct('Veste Premium',229,'size4')">AJOUTER AU PANIER</button>
+</div>
 </article>
 
 </main>
+</section>
+
+<div class="cart-link">
+<a href="panier.html" class="gold-button">VOIR MON PANIER</a>
+</div>
 
 <footer>© 2026 M.O.B. — THE ART OF ELEGANCE</footer>
 
 <script>
 function addProduct(name,price,sizeId){
 const size=document.getElementById(sizeId).value;
+const message=document.getElementById('message');
+
 if(!size){
-document.getElementById('message').textContent="Choisis une taille avant de continuer.";
+message.textContent="Veuillez choisir une taille.";
 return;
 }
-let cart=JSON.parse(localStorage.getItem('mobCart')||'[]');
+
+try{
+const cart=JSON.parse(localStorage.getItem('mobCart')||'[]');
+
+if(!Array.isArray(cart)) throw new Error("Panier invalide");
+
 cart.push({name:name,price:price,size:size});
 localStorage.setItem('mobCart',JSON.stringify(cart));
-document.getElementById('message').textContent=name+" ajouté au panier.";
+
+message.textContent=name+" — taille "+size+" ajouté au panier.";
+}catch(error){
+message.textContent="Impossible d'ajouter cet article. Réessayez.";
+}
 }
 </script>
+
 </body>
 </html>
