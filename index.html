@@ -1,11 +1,11 @@
-
+```html
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ÉLÉVANE, une sélection premium pour révéler votre élégance.">
-  <title>m.o.b — The Art of Elegance</title>
+  <meta name="description" content="M.O.B. — L'élégance masculine, les montres d'exception et l'automobile de prestige.">
+  <title>M.O.B. — The Art of Elegance</title>
 
   <style>
     * {
@@ -21,12 +21,14 @@
     }
 
     header {
-      height: 85px;
+      min-height: 85px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 7%;
+      padding: 20px 7%;
       border-bottom: 1px solid #29251f;
+      flex-wrap: wrap;
+      gap: 20px;
     }
 
     .logo {
@@ -34,22 +36,28 @@
       font-family: Georgia, serif;
       font-size: 27px;
       letter-spacing: 5px;
+      text-decoration: none;
     }
 
     nav {
       display: flex;
-      gap: 30px;
+      gap: 22px;
+      flex-wrap: wrap;
     }
 
     nav a {
       color: #e7dfd2;
       text-decoration: none;
-      font-size: 12px;
-      letter-spacing: 2px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+    }
+
+    nav a:hover {
+      color: #d3b477;
     }
 
     .hero {
-      min-height: 570px;
+      min-height: 620px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -58,7 +66,7 @@
       padding: 50px 20px;
       background:
         linear-gradient(#0008, #0009),
-        url("https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1800")
+        url("https://images.unsplash.com/photo-1617137968427-85924c800a22?w=1800")
         center/cover;
     }
 
@@ -145,23 +153,15 @@
 
     @media (max-width: 700px) {
       header {
-        padding: 0 5%;
+        justify-content: center;
       }
 
       nav {
-        gap: 12px;
-      }
-
-      nav a {
-        font-size: 10px;
+        justify-content: center;
       }
 
       .products {
         grid-template-columns: 1fr;
-      }
-
-      .product img {
-        height: 400px;
       }
     }
   </style>
@@ -170,60 +170,63 @@
 <body>
 
   <header>
-<div class="logo">M.O.B.</div>
+    <a class="logo" href="index.html">M.O.B.</a>
+
     <nav>
-     <a href="index.html">ACCUEIL</a>
-     <a href="boutique.html">BOUTIQUE</a>
-     <a href="nouveautes.html">NOUVEAUTÉS</a>
-     <a href="apropos.html">À PROPOS</a>
-     <a href="contact.html">CONTACT</a>
-     <a href="panier.html">PANIER</a>
+      <a href="index.html">ACCUEIL</a>
+      <a href="boutique.html">BOUTIQUE</a>
+      <a href="nouveautes.html">NOUVEAUTÉS</a>
+      <a href="apropos.html">À PROPOS</a>
+      <a href="contact.html">CONTACT</a>
+      <a href="panier.html">PANIER</a>
+    </nav>
   </header>
 
   <main>
+
     <section class="hero" id="accueil">
       <p>THE ART OF ELEGANCE</p>
       <h1>BEYOND ORDINARY.</h1>
+
       <button onclick="document.querySelector('#collection').scrollIntoView({behavior:'smooth'})">
         DÉCOUVRIR LA COLLECTION
       </button>
     </section>
 
-    ```html
-<section class="section" id="collection">
-  <h2>Notre sélection</h2>
-  <p class="subtitle">L'élégance au masculin. Le luxe sans compromis.</p>
+    <section class="section" id="collection">
+      <h2>Notre sélection</h2>
+      <p class="subtitle">L'élégance au masculin. Le luxe sans compromis.</p>
 
-  <div class="products">
+      <div class="products">
 
-    <article class="product">
-      <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800" alt="Homme en costume élégant">
-      <h3>Costumes & Élégance</h3>
-      <p>Le style masculin par excellence.</p>
-    </article>
+        <article class="product">
+          <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800" alt="Homme en costume élégant">
+          <h3>Costumes & Élégance</h3>
+          <p>Le style masculin par excellence.</p>
+        </article>
 
-    <article class="product">
-      <img src="https://mediaslide-us.storage.googleapis.com/spot6/pictures/690/2294/large-1468864301-8093120e23aeda0bfcf1612a69fee6df.jpg" alt="Hommes en costumes">
-      <h3>Montres & Accessoires</h3>
-      <p>Le raffinement dans chaque détail.</p>
-    </article>
+        <article class="product">
+          <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800" alt="Montre de luxe">
+          <h3>Montres & Accessoires</h3>
+          <p>Le raffinement dans chaque détail.</p>
+        </article>
 
-    <article class="product">
-      <img src="https://hagerty-media-prod.imgix.net/2020/04/Koenigsegg-Jesko-Absolut-front-quarter-scaled.jpg?auto=format%2Ccompress&ixlib=php-3.3.0" alt="Koenigsegg Jesko Absolut">
-      <h3>Automobile d'exception</h3>
-      <p>Koenigsegg Jesko Absolut.</p>
-    </article>
+        <article class="product">
+          <img src="https://hagerty-media-prod.imgix.net/2020/04/Koenigsegg-Jesko-Absolut-front-quarter-scaled.jpg?auto=format%2Ccompress&ixlib=php-3.3.0" alt="Koenigsegg Jesko Absolut">
+          <h3>Automobile d'exception</h3>
+          <p>Koenigsegg Jesko Absolut.</p>
+        </article>
 
-  </div>
-</section>
-```
+      </div>
+    </section>
 
+  </main>
 
-
-  <footer id="contact">
-    m.o.b — THE ART OF ELEGANCE
-    <p style="margin-top:15px">© 2026 m.o.b. Tous droits réservés.</p>
+  <footer>
+    M.O.B. — THE ART OF ELEGANCE
+    <p style="margin-top:15px">© 2026 M.O.B. Tous droits réservés.</p>
   </footer>
 
 </body>
 </html>
+```
