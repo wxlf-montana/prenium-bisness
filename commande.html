@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Commande | M.O.B.</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080808;color:#f5f0e5;font-family:Arial,sans-serif}
+header{padding:25px 7%;border-bottom:1px solid #29251c}
+.logo{font-size:27px;letter-spacing:7px;color:#c6a45b}
+main{max-width:750px;margin:55px auto;padding:20px}
+h1{text-align:center;letter-spacing:5px;margin-bottom:15px}
+.intro{text-align:center;color:#999;margin-bottom:40px}
+h2{font-size:17px;color:#c6a45b;margin:30px 0 18px}
+label{display:block;font-size:13px;margin:15px 0 8px}
+input,textarea,select{width:100%;padding:14px;background:#141414;color:white;border:1px solid #393329}
+textarea{min-height:90px;resize:vertical}
+.summary{padding:20px;border:1px solid #393329;margin-top:30px}
+#total{color:#c6a45b;font-size:22px;margin-top:15px}
+button{width:100%;padding:16px;margin-top:25px;background:#c6a45b;border:0;font-weight:bold;cursor:pointer}
+button:hover{background:#e2c47e}
+.notice{color:#999;font-size:12px;margin-top:15px;line-height:1.5}
+a{color:#c6a45b}
+</style>
+</head>
+
+<body>
+<header><div class="logo">M.O.B.</div></header>
+
+<main>
+<h1>FINALISER MA COMMANDE</h1>
+<p class="intro">L'élégance jusque dans la livraison.</p>
+
+<form id="orderForm">
+<h2>INFORMATIONS CLIENT</h2>
+
+<label for="prenom">Prénom</label>
+<input id="prenom" name="prenom" required autocomplete="given-name">
+
+<label for="nom">Nom</label>
+<input id="nom" name="nom" required autocomplete="family-name">
+
+<label for="email">Adresse e-mail</label>
+<input id="email" name="email" type="email" required autocomplete="email">
+
+<h2>ADRESSE DE LIVRAISON</h2>
+
+<label for="adresse">Adresse</label>
+<input id="adresse" name="adresse" required autocomplete="street-address">
+
+<label for="ville">Ville</label>
+<input id="ville" name="ville" required autocomplete="address-level2">
+
+<label for="postal">Code postal</label>
+<input id="postal" name="postal" required autocomplete="postal-code">
+
+<label for="pays">Pays</label>
+<select id="pays" name="pays" required>
+<option value="France">France</option>
+<option value="Belgique">Belgique</option>
+<option value="Suisse">Suisse</option>
+<option value="Luxembourg">Luxembourg</option>
+</select>
+
+<div class="summary">
+<h2>RÉCAPITULATIF</h2>
+<div id="items"></div>
+<p id="total"></p>
+</div>
+
+<button type="submit">CONTINUER</button>
+<p class="notice">Aucun paiement ne sera effectué sur cette page. Le paiement sécurisé sera configuré séparément.</p>
+</form>
+</main>
+
+<script>
+const cart = JSON.parse(localStorage.getItem("mobCart") || "[]");
+const items = document.getElementById("items");
+const totalElement = document.getElementById("total");
+
+if (!cart.length) {
+  items.textContent = "Votre panier est vide.";
+  totalElement.textContent = "Total : 0,00 €";
+  document.querySelector("button").disabled = true;
+} else {
+  let total = 0;
+  cart.forEach(item => {
+    const price = Number(item.price) || 0;
+    total += price;
+
+    const line = document.createElement("p");
+    line.textContent = `${item.name} — ${item.size || ""} — ${price.toFixed(2)} €`;
+    items.appendChild(line);
+  });
+
+  totalElement.textContent = "Total : " + total.toFixed(2).replace(".", ",") + " €";
+}
+
+document.getElementById("orderForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  if (!cart.length) return;
+
+  alert("Formulaire de démonstration validé. Aucun paiement ni commande réelle n'a été effectué.");
+});
+</script>
+</body>
+</html>
