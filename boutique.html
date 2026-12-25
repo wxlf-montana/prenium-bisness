@@ -1,16 +1,21 @@
-```html
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Boutique | M.O.B.</title>
+  <meta name="description" content="Découvrez les univers premium de M.O.B.">
+  <title>La Boutique | M.O.B.</title>
 
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      margin: 0;
       background: #080808;
       color: #f5f0e6;
       font-family: Arial, sans-serif;
@@ -36,35 +41,63 @@
 
     nav {
       display: flex;
-      gap: 22px;
+      gap: 20px;
       flex-wrap: wrap;
     }
 
     nav a {
       color: #c9aa70;
       text-decoration: none;
-      font-size: 12px;
+      font-size: 11px;
       letter-spacing: 1px;
     }
 
-    nav a:hover { color: white; }
+    nav a:hover {
+      color: white;
+    }
 
-    main {
-      max-width: 1200px;
-      margin: 80px auto;
-      padding: 0 25px;
+    .hero {
+      min-height: 390px;
+      padding: 60px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
       text-align: center;
+      background:
+        linear-gradient(#0009, #000b),
+        url("https://images.unsplash.com/photo-1617137968427-85924c800a22?w=1800")
+        center/cover;
     }
 
     .eyebrow {
       color: #c9aa70;
       letter-spacing: 6px;
       font-size: 12px;
+      margin-bottom: 22px;
     }
 
     h1 {
       font-size: clamp(42px, 8vw, 75px);
       font-weight: 400;
+      letter-spacing: 5px;
+    }
+
+    .hero p:last-child {
+      color: #ddd;
+      margin-top: 20px;
+      letter-spacing: 2px;
+    }
+
+    main {
+      max-width: 1250px;
+      margin: auto;
+      padding: 75px 25px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 30px;
       letter-spacing: 5px;
       margin-bottom: 15px;
     }
@@ -72,18 +105,18 @@
     .subtitle {
       color: #999;
       line-height: 1.8;
+      margin-bottom: 50px;
     }
 
     .categories {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 25px;
-      margin-top: 65px;
     }
 
     .category {
       position: relative;
-      height: 360px;
+      height: 370px;
       overflow: hidden;
       border: 1px solid #75603d;
       text-decoration: none;
@@ -95,23 +128,41 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.65;
+      opacity: 0.7;
       transition: 0.5s;
     }
 
     .category:hover img {
-      transform: scale(1.07);
-      opacity: 0.9;
+      transform: scale(1.06);
+      opacity: 0.95;
+    }
+
+    .category::after {
+      content: "";
+      position: absolute;
+      inset: 45% 0 0;
+      background: linear-gradient(transparent, #000d);
     }
 
     .category span {
       position: absolute;
+      z-index: 1;
       bottom: 30px;
       left: 0;
       width: 100%;
-      font-size: 19px;
-      letter-spacing: 4px;
       color: #f1d6a0;
+      font-size: 20px;
+      letter-spacing: 4px;
+    }
+
+    .note {
+      margin-top: 50px;
+      padding: 25px;
+      border-top: 1px solid #75603d;
+      border-bottom: 1px solid #75603d;
+      color: #999;
+      font-size: 13px;
+      line-height: 1.8;
     }
 
     footer {
@@ -122,10 +173,18 @@
       font-size: 12px;
     }
 
-    @media (max-width: 600px) {
-      header { justify-content: center; }
-      nav { justify-content: center; }
-      .category { height: 300px; }
+    @media (max-width: 650px) {
+      header {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      .category {
+        height: 310px;
+      }
     }
   </style>
 </head>
@@ -138,6 +197,8 @@
     <nav>
       <a href="index.html">ACCUEIL</a>
       <a href="boutique.html">BOUTIQUE</a>
+      <a href="vetements.html">VÊTEMENTS</a>
+      <a href="bijoux.html">BIJOUX</a>
       <a href="nouveautes.html">NOUVEAUTÉS</a>
       <a href="apropos.html">À PROPOS</a>
       <a href="contact.html">CONTACT</a>
@@ -145,36 +206,57 @@
     </nav>
   </header>
 
-  <main>
+  <section class="hero">
     <div class="eyebrow">MIND OF BUSINESS</div>
-    <h1>LA BOUTIQUE</h1>
+    <h1>THE ART OF LUXURY.</h1>
+    <p>Un univers. Une vision. Une signature.</p>
+  </section>
+
+  <main>
+    <h2 class="section-title">NOS UNIVERS</h2>
+
     <p class="subtitle">
-      Découvrez notre univers et nos collections exclusives.
+      Découvrez les différentes collections et inspirations M.O.B.
     </p>
 
     <section class="categories">
 
-      <a class="category" href="#mode">
-        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900" alt="Collection mode">
-        <span>MODE</span>
+      <a class="category" href="vetements.html">
+        <img
+          src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=900"
+          alt="Costume masculin élégant">
+        <span>VÊTEMENTS</span>
       </a>
 
-      <a class="category" href="#accessoires">
-        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900" alt="Accessoires">
-        <span>ACCESSOIRES</span>
-      </a>
-
-      <a class="category" href="#beaute">
-        <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=900" alt="Parfum">
-        <span>BEAUTÉ</span>
-      </a>
-
-      <a class="category" href="#bijoux">
-        <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=900" alt="Bijoux">
+      <a class="category" href="bijoux.html">
+        <img
+          src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=900"
+          alt="Bijoux masculins">
         <span>BIJOUX</span>
       </a>
 
+      <a class="category" href="nouveautes.html">
+        <img
+          src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=900"
+          alt="Montre de luxe">
+        <span>MONTRES</span>
+      </a>
+
+      <a class="category" href="nouveautes.html">
+        <img
+          src="https://hagerty-media-prod.imgix.net/2020/04/Koenigsegg-Jesko-Absolut-front-quarter-scaled.jpg?auto=format%2Ccompress&ixlib=php-3.3.0"
+          alt="Koenigsegg Jesko Absolut">
+        <span>AUTOMOBILE</span>
+      </a>
+
     </section>
+
+    <div class="note">
+      M.O.B. — Une sélection inspirée par l'élégance,
+      le design et l'excellence. Certaines collections
+      seront disponibles prochainement.
+    </div>
+
   </main>
 
   <footer>
@@ -183,4 +265,3 @@
 
 </body>
 </html>
-```
