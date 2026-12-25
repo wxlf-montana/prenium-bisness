@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="M.O.B. — Découvrez notre sélection de bijoux masculins premium.">
+  <title>Bijoux | M.O.B.</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #080808;
+      color: #f5f0e6;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      padding: 24px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #29231a;
+    }
+
+    .logo {
+      color: #c9a45c;
+      font-size: 27px;
+      font-weight: bold;
+      letter-spacing: 5px;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #eee;
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    nav a:hover {
+      color: #c9a45c;
+    }
+
+    .hero {
+      min-height: 430px;
+      background:
+        linear-gradient(#0008, #000b),
+        url("https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=1800")
+        center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .hero p {
+      color: #c9a45c;
+      font-size: 12px;
+      letter-spacing: 5px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 7vw, 75px);
+      letter-spacing: 7px;
+    }
+
+    .hero span {
+      margin-top: 20px;
+      color: #ddd;
+      letter-spacing: 2px;
+    }
+
+    .collection {
+      padding: 75px 7%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 15px;
+      font-size: 30px;
+      letter-spacing: 5px;
+    }
+
+    .description {
+      text-align: center;
+      color: #999;
+      margin-bottom: 45px;
+      font-size: 14px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 30px;
+    }
+
+    .product {
+      background: #111;
+      border: 1px solid #29231a;
+      text-align: center;
+      padding-bottom: 25px;
+      transition: 0.3s;
+    }
+
+    .product:hover {
+      border-color: #c9a45c;
+      transform: translateY(-5px);
+    }
+
+    .product img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product h3 {
+      color: #c9a45c;
+      margin: 23px 10px 12px;
+      letter-spacing: 3px;
+    }
+
+    .product p {
+      color: #aaa;
+      font-size: 13px;
+      line-height: 1.7;
+      padding: 0 15px;
+    }
+
+    .status {
+      display: inline-block;
+      margin-top: 20px;
+      color: #c9a45c;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    .statement {
+      background: #111;
+      border-top: 1px solid #29231a;
+      border-bottom: 1px solid #29231a;
+      padding: 65px 20px;
+      text-align: center;
+    }
+
+    .statement h2 {
+      color: #c9a45c;
+      letter-spacing: 4px;
+      margin-bottom: 20px;
+    }
+
+    .statement p {
+      color: #aaa;
+      line-height: 1.8;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #777;
+      font-size: 11px;
+      letter-spacing: 3px;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="index.html" class="logo">M.O.B.</a>
+
+    <nav>
+      <a href="index.html">ACCUEIL</a>
+      <a href="boutique.html">BOUTIQUE</a>
+      <a href="vetements.html">VÊTEMENTS</a>
+      <a href="bijoux.html">BIJOUX</a>
+      <a href="apropos.html">À PROPOS</a>
+      <a href="contact.html">CONTACT</a>
+      <a href="panier.html">PANIER</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p>M.O.B. — ACCESSOIRES & JOAILLERIE</p>
+    <h1>THE ART OF DETAILS.</h1>
+    <span>Le détail fait toute la différence.</span>
+  </section>
+
+  <main class="collection">
+
+    <h2 class="section-title">COLLECTION BIJOUX</h2>
+
+    <p class="description">
+      Des pièces sélectionnées pour affirmer votre style.
+    </p>
+
+    <div class="products">
+
+      <article class="product">
+        <img
+          src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=800"
+          alt="Bijou masculin"
+        >
+        <h3>CHAÎNES</h3>
+        <p>
+          Des chaînes élégantes et intemporelles
+          pour compléter chaque tenue.
+        </p>
+        <span class="status">COLLECTION À VENIR</span>
+      </article>
+
+      <article class="product">
+        <img
+          src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800"
+          alt="Bracelet de luxe"
+        >
+        <h3>BRACELETS</h3>
+        <p>
+          Des accessoires discrets qui apportent
+          une touche de caractère.
+        </p>
+        <span class="status">COLLECTION À VENIR</span>
+      </article>
+
+      <article class="product">
+        <img
+          src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=800"
+          alt="Bague élégante"
+        >
+        <h3>BAGUES</h3>
+        <p>
+          Des lignes sobres et des détails
+          soigneusement travaillés.
+        </p>
+        <span class="status">COLLECTION À VENIR</span>
+      </article>
+
+      <article class="product">
+        <img
+          src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800"
+          alt="Collier élégant"
+        >
+        <h3>COLLIERS</h3>
+        <p>
+          Une sélection de colliers
+          au style affirmé.
+        </p>
+        <span class="status">COLLECTION À VENIR</span>
+      </article>
+
+    </div>
+  </main>
+
+  <section class="statement">
+    <h2>MORE THAN AN ACCESSORY.</h2>
+    <p>
+      Chez M.O.B., chaque détail compte.
+      Notre vision du luxe repose sur la simplicité,
+      la qualité et l'élégance intemporelle.
+    </p>
+  </section>
+
+  <footer>
+    M.O.B. — THE ART OF ELEGANCE
+  </footer>
+
+</body>
+</html>
